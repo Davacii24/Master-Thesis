@@ -3,36 +3,46 @@ from pathlib import Path
 from dotenv import load_dotenv
 from entsoe import EntsoePandasClient
 import pandas as pd
+from statsmodels.sandbox.panel.correlation_structures import yule_walker_acov
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
+TZ = "Europe/Prague"
 
 def get_client():
+    """Returns and ENTSOE client created by our API key"""
     load_dotenv()
-    token = os.getenv("ENTSOE_API_KEY")
-    client = EntsoePandasClient(api_key=token)
-    return client
+    return EntsoePandasClient(api_key = os.getenv("ENTSOE_API_KEY"))
 
+def download_prices(country_code: str, start: str, end: str) -> pd.Series:
+    """Dowload electricty prices from ENTSOE, end is exlusive(cuts of the first hour of the next day)"""
+    start,end = pd.Timestamp(start,tz = TZ),pd.Timestamp(end, tz = TZ)
+    prices = get_client().query_day_ahead_prices(country_code=country_code, start=start, end=end)
+    prices = prices[prices.index < end] #API includes the last hour(the first hour of the next day)
+    return prices.rename("price_eur_mwh")
 
-def download_prices(country_code,start, end):
+def save_raw(series: pd.Series, filename: str) -> None:
+    """Save a Series to data/raw/ as parquet."""
+    series.to_frame().to_parquet(RAW_DIR / filename)
 
-    start = pd.Timestamp(start,tz = "Europe/Prague")
-    end = pd.Timestamp(end,tz = "Europe/Prague")
-    client = get_client()
-    prices = client.query_day_ahead_prices(country_code=country_code, start=start, end=end)
-    prices = prices[prices.index < end]
-    prices.name = "price_eur_mwh"
-
-    return prices
-
-def save_raw(series,path):
-    folder = RAW_DIR / path
-    df = series.to_frame()
-    df.to_parquet(folder)
-
+def price_filename(country_code: str, year: int) -> str:
+    return f"prices_{country_code}_{year}.parquet"
 
 if __name__ == "__main__":
 
-    prices = download_prices("CZ", "2024-03-01", "2024-04-01")
-    save_raw(prices,"prices_CZ_2024-03.parquet")
+    for year in range(2015,2025):
+        start = f"{year}-01-01"
+        end = f"{year + 1}-01-01"
+        filename = price_filename(country_code="CZ", year=year)
 
+        path = RAW_DIR / filename
+        if path.exists():
+            print(f"Skipping {filename}")
+        else:
+            prices = download_prices(country_code="CZ", start=start, end=end)
+            save_raw(prices, filename)
+            print(f"{filename} has been saved with: {len(prices)} rows" )
+
+    prices = download_prices(country_code="CZ", start= "2025-01-01", end= "2026-01-01")
+    save_raw(prices, price_filename(country_code="CZ", year= 2025))
+    print(f"{price_filename(country_code="CZ", year= 2025)} has been saved with: {len(prices)} rows")
