@@ -2,7 +2,7 @@ import pandas as pd
 from src.download import RAW_DIR, TZ
 from src.clean import to_hourly
 
-df = pd.read_parquet(RAW_DIR/"load_CZ_2016.parquet")
+df = pd.read_parquet(RAW_DIR/"wind_solar_DE_2015.parquet")
 print(df.head())
 print(len(df))
 

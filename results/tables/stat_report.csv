@@ -1,0 +1,78 @@
+file,column,row,min,max,zeros,zero_share,midday_zeros
+load_CZ_2015.parquet,Forecasted Load,8760,4363.0,9873.0,0,0.0,
+load_CZ_2016.parquet,Forecasted Load,8760,4366.26,10564.28,0,0.0,
+load_CZ_2017.parquet,Forecasted Load,8736,4325.0,11072.12,0,0.0,
+load_CZ_2018.parquet,Forecasted Load,8760,4502.0,10847.75,0,0.0,
+load_CZ_2019.parquet,Forecasted Load,8760,4423.75,10873.75,0,0.0,
+load_CZ_2020.parquet,Forecasted Load,8784,4214.0,10522.5,0,0.0,
+load_CZ_2021.parquet,Forecasted Load,8760,4424.0,11009.0,0,0.0,
+load_CZ_2022.parquet,Forecasted Load,8760,4069.0,10361.0,0,0.0,
+load_CZ_2023.parquet,Forecasted Load,8760,3818.0,10344.0,0,0.0,
+load_CZ_2024.parquet,Forecasted Load,22101,3935.0,10440.0,0,0.0,
+load_CZ_2025.parquet,Forecasted Load,35040,4114.0,10853.0,0,0.0,
+load_DE_2015.parquet,Forecasted Load,35040,28675.41,71886.91,0,0.0,
+load_DE_2016.parquet,Forecasted Load,35136,33313.18,73588.59,0,0.0,
+load_DE_2017.parquet,Forecasted Load,35040,34374.16,74989.49,0,0.0,
+load_DE_2018.parquet,Forecasted Load,35040,34956.28,76392.52,0,0.0,
+load_DE_2019.parquet,Forecasted Load,35040,33208.02,73602.94,0,0.0,
+load_DE_2020.parquet,Forecasted Load,35136,32265.36,74105.12,0,0.0,
+load_DE_2021.parquet,Forecasted Load,35040,32972.45,77752.17,0,0.0,
+load_DE_2022.parquet,Forecasted Load,35040,31133.28,76179.13,0,0.0,
+load_DE_2023.parquet,Forecasted Load,35040,30388.91,73539.91,0,0.0,
+load_DE_2024.parquet,Forecasted Load,35136,31672.06,72685.88,0,0.0,
+load_DE_2025.parquet,Forecasted Load,35040,35237.39,72778.57,0,0.0,
+prices_CZ_2015.parquet,price_eur_mwh,8760,-11.0,99.01,9,0.001,
+prices_CZ_2016.parquet,price_eur_mwh,8784,-20.0,101.7,3,0.0,
+prices_CZ_2017.parquet,price_eur_mwh,8760,-50.0,141.04,5,0.001,
+prices_CZ_2018.parquet,price_eur_mwh,8760,-35.0,120.1,4,0.0,
+prices_CZ_2019.parquet,price_eur_mwh,8760,-48.14,109.3,3,0.0,
+prices_CZ_2020.parquet,price_eur_mwh,8784,-65.0,125.1,15,0.002,
+prices_CZ_2021.parquet,price_eur_mwh,8760,-36.26,620.0,1,0.0,
+prices_CZ_2022.parquet,price_eur_mwh,8760,-22.45,871.0,3,0.0,
+prices_CZ_2023.parquet,price_eur_mwh,8760,-68.54,444.02,22,0.003,
+prices_CZ_2024.parquet,price_eur_mwh,8784,-138.75,844.63,47,0.005,
+prices_CZ_2025.parquet,price_eur_mwh,15387,-224.49,563.13,71,0.005,
+wind_solar_CZ_2015.parquet,Solar,8748,0.0,1548.0,3942,0.451,0.0
+wind_solar_CZ_2016.parquet,Solar,8784,0.0,1691.0,3895,0.443,0.0
+wind_solar_CZ_2017.parquet,Solar,8760,0.0,1673.0,3867,0.441,0.0
+wind_solar_CZ_2018.parquet,Solar,8760,0.0,1690.0,3876,0.442,0.0
+wind_solar_CZ_2019.parquet,Solar,8760,0.0,1816.0,4088,0.467,0.0
+wind_solar_CZ_2020.parquet,Solar,8784,0.0,1719.0,3942,0.449,0.0
+wind_solar_CZ_2021.parquet,Solar,8760,0.0,1617.0,3899,0.445,0.0
+wind_solar_CZ_2022.parquet,Solar,8760,0.0,1728.0,3926,0.448,0.0
+wind_solar_CZ_2023.parquet,Solar,8760,0.0,2213.0,3903,0.446,0.0
+wind_solar_CZ_2024.parquet,Solar,22101,0.0,2953.0,10089,0.456,0.0
+wind_solar_CZ_2025.parquet,Solar,35040,0.0,3164.0,15460,0.441,0.0
+wind_solar_DE_2015.parquet,Solar,35040,0.0,25935.82,14839,0.423,0.0
+wind_solar_DE_2015.parquet,Wind Offshore,35040,1.0,2932.0,0,0.0,
+wind_solar_DE_2015.parquet,Wind Onshore,35040,380.96,34443.51,0,0.0,
+wind_solar_DE_2016.parquet,Solar,35136,0.0,27133.18,14224,0.405,0.0
+wind_solar_DE_2016.parquet,Wind Offshore,35136,15.72,3879.86,0,0.0,
+wind_solar_DE_2016.parquet,Wind Onshore,35136,157.33,31118.33,0,0.0,
+wind_solar_DE_2017.parquet,Solar,35040,0.0,27572.34,15002,0.428,0.0
+wind_solar_DE_2017.parquet,Wind Offshore,35040,16.0,4503.25,0,0.0,
+wind_solar_DE_2017.parquet,Wind Onshore,35040,287.35,39280.05,0,0.0,
+wind_solar_DE_2018.parquet,Solar,35040,0.0,28982.58,15230,0.435,0.0
+wind_solar_DE_2018.parquet,Wind Offshore,35040,25.98,5365.57,0,0.0,
+wind_solar_DE_2018.parquet,Wind Onshore,35040,305.46,38225.1,0,0.0,
+wind_solar_DE_2019.parquet,Solar,35040,0.0,31625.55,16033,0.458,0.0
+wind_solar_DE_2019.parquet,Wind Offshore,35040,35.65,6505.83,0,0.0,
+wind_solar_DE_2019.parquet,Wind Onshore,35040,424.36,39375.17,0,0.0,
+wind_solar_DE_2020.parquet,Solar,35136,0.0,32703.98,15996,0.455,0.0
+wind_solar_DE_2020.parquet,Wind Offshore,35136,24.95,6776.17,0,0.0,
+wind_solar_DE_2020.parquet,Wind Onshore,35136,300.0,42179.68,0,0.0,
+wind_solar_DE_2021.parquet,Solar,35040,0.0,36621.83,15951,0.455,0.0
+wind_solar_DE_2021.parquet,Wind Offshore,35040,32.2,6710.33,0,0.0,
+wind_solar_DE_2021.parquet,Wind Onshore,35040,151.0,40451.89,0,0.0,
+wind_solar_DE_2022.parquet,Solar,35040,0.0,37871.09,15871,0.453,0.0
+wind_solar_DE_2022.parquet,Wind Offshore,35040,14.69,6737.22,0,0.0,
+wind_solar_DE_2022.parquet,Wind Onshore,35040,204.44,41059.83,0,0.0,
+wind_solar_DE_2023.parquet,Solar,35040,0.0,41418.84,15604,0.445,0.0
+wind_solar_DE_2023.parquet,Wind Offshore,35040,32.92,6527.34,0,0.0,
+wind_solar_DE_2023.parquet,Wind Onshore,35040,202.01,46641.53,0,0.0,
+wind_solar_DE_2024.parquet,Solar,35136,0.0,48292.27,15730,0.448,0.0
+wind_solar_DE_2024.parquet,Wind Offshore,35136,23.05,6469.82,0,0.0,
+wind_solar_DE_2024.parquet,Wind Onshore,35136,213.28,46056.18,0,0.0,
+wind_solar_DE_2025.parquet,Solar,35040,0.0,50595.17,15695,0.448,0.0
+wind_solar_DE_2025.parquet,Wind Offshore,35040,12.23,6843.37,0,0.0,
+wind_solar_DE_2025.parquet,Wind Onshore,35040,197.98,46059.8,0,0.0,
