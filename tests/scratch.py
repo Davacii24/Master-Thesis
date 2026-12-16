@@ -1,21 +1,22 @@
+from src.clean import build_dataset , ROOT  # check the exact name: build_datasets vs build_dataset
+df = build_dataset()
+print(df.columns)
+print(df.shape)
+print(df.head())
+
+TABLES_DIR = ROOT / "results" / "tables"
+df.to_csv(TABLES_DIR / "test_final_data_set", index=True)
+df.round(2).to_csv(TABLES_DIR / "dataset_preview.csv", sep=";", decimal=",")
+df.round(2).to_csv(TABLES_DIR / "dataset_preview.csv")
+import matplotlib.pyplot as plt
 import pandas as pd
-from src.download import RAW_DIR, TZ
-from src.clean import to_hourly
+from src.clean import build_dataset
 
-df = pd.read_parquet(RAW_DIR/"wind_solar_DE_2015.parquet")
-day = df.loc["2015-01-04"]
-print(day.isna().sum())     # NaN count per column
-print(day.head())
+df = build_dataset()
 
-import pandas as pd
-from src.download import RAW_DIR
+daily = df["price"].resample("D").mean()      # hourly → daily average
 
-data = pd.read_parquet(RAW_DIR / "wind_solar_CZ_2023.parquet")
-
-test = data.copy()                               # an independent copy, in memory only
-test.loc["2023-06-15 12:00", "Solar"] = 0        # plant ONE fake midday zero
-
-values = test["Solar"]
-mask = (test.index.hour.isin(range(10, 16))) & (test.index.month.isin(range(4, 10))) & (values == 0)
-print(mask.sum())                                # should print 1
-
+daily.plot(figsize=(12, 4), title="Czech day-ahead price, daily average")
+plt.ylabel("EUR/MWh")
+plt.tight_layout()                            # avoids cut-off labels
+plt.show()

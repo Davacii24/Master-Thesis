@@ -11,11 +11,53 @@ def year_hours(year:int) -> pd.DatetimeIndex:
 
 def find_missing_hours(data: pd.DataFrame, year: int) -> pd.DatetimeIndex:
     """Returns the hours that are missing or NaN in the given year"""
-    aligned = to_hourly(data).reindex(year_hours(year))
+    aligned = to_hourly(data).reindex(year_hours(year)) # in case there is row that is completly missing
     missing_mask = aligned.isna().any(axis = 1)
     missing_hours = aligned.index[missing_mask]
     return missing_hours
 
+def load_series(dataset: str, country_code: str) -> pd.Series:
+    """Load yearly parquet files and then join them in a hourly table"""
+    files = sorted(RAW_DIR.glob(f"{dataset}_{country_code}_*.parquet"))
+    combined = pd.concat([pd.read_parquet(file) for file in files])
+    return to_hourly(combined)
+
+def fill_from_last_week(data: pd.DataFrame) -> pd.DataFrame:
+    """Fill missing values with the value from the same hour one week (168 h) earlier."""
+    last_week = data.shift(168)
+    return data.fillna(last_week)
+
+def fill_night_with_zero(data: pd.DataFrame) -> pd.DataFrame:
+    """Fill missing values with 0, after checking they are all at night."""
+    missing_hour_rows_mask = data.isna().any(axis = 1)
+    missing_hour_timestamps = data.index[missing_hour_rows_mask]
+    hours  = missing_hour_timestamps.hour
+    mask = (hours < 6) | (hours >= 18)
+    assert mask.all(),"missing values during daylight: can't fill with 0"
+    return data.fillna(0)
+
+def build_dataset() -> pd.DataFrame:
+    """Creates one merged table from all the data"""
+    price = load_series("prices", "CZ").rename(columns={"price_eur_mwh": "price"})
+
+    load_cz = fill_from_last_week(load_series("load", "CZ")).rename(
+        columns={"Forecasted Load": "load_cz"})
+
+    load_de = load_series("load", "DE").rename(columns={"Forecasted Load": "load_de"})
+
+
+    solar_cz = fill_night_with_zero(load_series("wind_solar", "CZ")).rename(
+        columns={"Solar": "solar_cz"})
+
+    ws_de = load_series("wind_solar", "DE").rename(columns={
+        "Solar": "solar_de",
+        "Wind Onshore": "wind_on_de",
+        "Wind Offshore": "wind_off_de",
+    })
+
+    merged = pd.concat([price,load_cz,load_de,solar_cz,ws_de], axis = 1).loc["2015-01-05":]
+    assert merged.isna().sum().sum() == 0, f"NaN left:\n{merged.isna().sum()}"
+    return merged
 
 if __name__ == "__main__":
 
@@ -62,3 +104,8 @@ if __name__ == "__main__":
 
     gap_report.to_csv(TABLES_DIR / "gap_report.csv", index=False)
     stat_report.to_csv(TABLES_DIR / "stat_report.csv", index=False)
+
+    load_cz = load_series("load", "CZ")
+    print(len(load_cz))
+    print(load_cz.index[0], load_cz.index[-1])
+    print(load_cz.isna().sum())
